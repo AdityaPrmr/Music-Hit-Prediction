@@ -2,3 +2,6 @@ FLask
 numpy
 werkzeug
 joblib
+pandas
+ast
+traceback
