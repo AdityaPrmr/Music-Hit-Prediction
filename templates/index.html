@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Energy Features Form</title>
+<style>
+    /* ===== General Styles ===== */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start; /* allow space above */
+        min-height: 100vh;
+        padding-top: 50px;  /* extra space above */
+        padding-bottom: 50px; /* extra space below */
+    }
+
+    .form-container {
+        background-color: #ffffffcc;
+        backdrop-filter: blur(10px);
+        padding: 40px 50px; /* more padding inside form */
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 450px;
+        margin: 20px 0; /* space above and below container */
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 25px; /* more space between fields */
+        position: relative;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px 15px; /* slightly bigger input */
+        border-radius: 10px;
+        border: 2px solid #ddd;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #6c63ff;
+        box-shadow: 0 0 8px rgba(108, 99, 255, 0.3);
+    }
+
+    label {
+        position: absolute;
+        top: -8px;
+        left: 15px;
+        background-color: #ffffffcc;
+        padding: 0 5px;
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 16px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #6c63ff, #9d7eff);
+        color: white;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(108,99,255,0.4);
+    }
+
+    #output {
+        margin-top: 25px; /* more space above output */
+        padding: 15px;
+        border-radius: 10px;
+        background-color: #f0f0f0;
+        font-size: 0.95rem;
+        display: none;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Building Energy Features Form</h2>
+    <form id="musicForm">
+        <div class="form-group">
+            <label>Danceability</label>
+            <input type="number" name="danceability" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Energy</label>
+            <input type="number" name="energy" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Key</label>
+            <input type="number" name="key" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Loudness</label>
+            <input type="number" name="loudness" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Mode</label>
+            <input type="number" name="mode" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Speechiness</label>
+            <input type="number" name="speechiness" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Acousticness</label>
+            <input type="number" name="acousticness" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Instrumentalness</label>
+            <input type="number" name="instrumentalness" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Liveness</label>
+            <input type="number" name="liveness" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Valence</label>
+            <input type="number" name="valence" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Tempo</label>
+            <input type="number" name="tempo" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Duration (ms)</label>
+            <input type="number" name="duration_ms" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Time Signature</label>
+            <input type="number" name="time_signature" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Chorus Hit</label>
+            <input type="number" name="chorus_hit" step="any" required>
+        </div>
+        <div class="form-group">
+            <label>Sections</label>
+            <input type="number" name="sections" step="any" required>
+        </div>
+
+        <!-- Dropdown for year ranges -->
+        <div class="form-group">
+            <label>Year Range</label><br>
+            <select name="year_range" required>
+                <option value="">-- Select a Range --</option>
+                <option value="[0,0,0,0,0]">1900-1910</option>
+                <option value="[1,0,0,0,0]">1910-1960</option>
+                <option value="[0,1,0,0,0]">1960-1970</option>
+                <option value="[0,0,1,0,0]">1970-1980</option>
+                <option value="[0,0,0,1,0]">1980-1990</option>
+                <option value="[0,0,0,0,1]">1990 - Current</option>
+            </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+
+
+    <div id="output"></div>
+</div>
+
+<script>
+    const form = document.getElementById('musicForm');
+    const output = document.getElementById('output');
+
+    // Allow only numeric input (including decimals and negatives)
+    form.querySelectorAll('input[type="text"]').forEach(input => {
+        input.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9.-]/g,'');
+        });
+    });
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch("/predict", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            output.style.display = 'block';
+            if(result[0] == 1)
+            {
+                output.innerHTML = `
+                    <h3>Predictions:</h3>
+                    <p><strong>This music will be hit</strong></p>
+                `;
+            }
+            else
+            {
+                output.innerHTML = `
+                    <h3>Predictions:</h3>
+                    <p><strong>This music will not be hit</strong></p>
+                `;
+            }
+        } catch (error) {
+            output.style.display = 'block';
+            output.innerHTML = `<p style="color:red;">Error: ${error}</p>`;
+        }
+    });
+</script>
+
+</body>
+</html>
+

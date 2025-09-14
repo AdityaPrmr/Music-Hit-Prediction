@@ -1,0 +1,4 @@
+FLask
+numpy
+werkzeug
+joblib
